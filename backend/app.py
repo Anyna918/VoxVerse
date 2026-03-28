@@ -35,6 +35,12 @@ result_audio_path = 'source\\result\\result_audio.wav'
 
 
 def process_audio(audio, type_value):
+    # Validate path is within allowed directory to prevent path traversal
+    audio_realpath = os.path.realpath(audio)
+    allowed_dir = os.path.realpath(origin_audio_path)
+    if not audio_realpath.startswith(allowed_dir + os.sep):
+        raise ValueError("Invalid audio path")
+
     # 实时录音
     if type_value == 1:
         with open(audio, "w+b") as f:
